@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeevadharshini K | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0a2a66;--water:#2f7df6;--foam:#eef5ff;--ink:#10213f;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--foam);color:var(--ink);font:1.05rem/1.65 "Bricolage Grotesque",Arial,sans-serif}
+nav{position:sticky;top:0;z-index:2;background:var(--deep);display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:12px}
+nav a{color:#fff;text-decoration:none}
+.hero{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-items:center;gap:48px;padding:56px 24px 24px}
+.hero div{max-width:460px}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:0 0 16px}
+.photo{width:240px;height:300px;border-radius:130px 130px 20px 20px;border:6px solid var(--water);background:var(--water);display:grid;place-items:center;overflow:hidden;font-size:4rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-block;background:#fff;color:var(--deep);padding:10px 24px;border-radius:30px;text-decoration:none;font-weight:700}
+.wave{display:block;width:100%;height:70px;background:var(--deep);fill:var(--foam)}
+main{max-width:900px;margin:auto;padding:0 24px 40px}
+section{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:40px 0;scroll-margin-top:60px}
+h2{margin:0;font-size:1.7rem;color:var(--deep);line-height:1.2}
+.card{background:var(--card);border-radius:8px 32px;padding:20px 28px;border-bottom:6px solid var(--water)}
+.card p,.card h3{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--card);border:2px solid var(--water);border-radius:30px;padding:8px 20px}
+a{color:var(--water)}
+#tank{position:fixed;right:10px;bottom:20px;width:14px;height:160px;border:2px solid var(--water);border-radius:10px;overflow:hidden;background:#fff}
+#level{position:absolute;bottom:0;width:100%;height:0;background:var(--water)}
+@media(max-width:640px){section{grid-template-columns:1fr;gap:14px}#tank{display:none}}
+</style>
+</head>
+<body>
+<nav><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<header class="hero">
+  <div>
+    <h1>Jeevadharshini K</h1>
+    <p>Computer Science student, psychology enthusiast and future motivational speaker.</p>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+  <div class="photo"><img id="pic" src="photo.jpg" alt="Photo of Jeevadharshini K"></div>
+</header>
+<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35Q150 0 300 35T600 35T900 35T1200 35V70H0Z"/></svg>
+<main>
+  <section id="about"><h2>Hello everyone!</h2><div class="card">
+    <p>I am Jeevadharshini, a second-year Computer Science and Engineering student at Knowledge Institute of Technology, Salem. I have basic knowledge of Python and Java.</p>
+    <p>Apart from technology, I am passionate about psychology. My goal is to become a motivational speaker. I am interested in participating in hackathons, exploring new technologies and working on innovative projects.</p></div></section>
+  <section id="education"><h2>Education</h2><div class="card"><h3>B.E. Computer Science and Engineering</h3><p>Knowledge Institute of Technology, Salem (second year)</p></div></section>
+  <section id="skills"><h2>Skills and languages</h2><div>
+    <ul class="chips"><li>Problem solving</li><li>Leadership</li><li>Python (basic)</li><li>Java (basic)</li></ul>
+    <p>I know these languages:</p>
+    <ul class="chips"><li>English</li><li>Tamil</li><li>Hindi</li></ul></div></section>
+  <section id="work"><h2>Projects and achievements</h2><div class="card">
+    <h3>Water Level Monitoring</h3>
+    <p>Internship in web development</p><p>Typewriting, Junior grade</p><p>Rashtrabhasha examination in Hindi</p></div></section>
+  <section id="contact"><h2>Contact me</h2><div class="card">
+    <p>Email: <a href="mailto:kvjeeva01@gmail.com">kvjeeva01@gmail.com</a></p>
+    <p>Phone: <a href="tel:+917904472536">+91 79044 72536</a></p></div></section>
+</main>
+<div id="tank" aria-hidden="true"><div id="level"></div></div>
+<script>
+// Try other common photo names; show initials if none is found
+var pic = document.getElementById("pic");
+var names = ["photo.jpeg","photo.png","photo.JPG","photo.jpg.jpg","photo.jpg.jpeg"];
+function tryNext(){
+  if(names.length) pic.src = names.shift();
+  else pic.parentNode.textContent = "JK";
+}
+pic.onerror = tryNext;
+if(pic.complete && !pic.naturalWidth) tryNext();
+// The water tank fills as you scroll
+addEventListener("scroll", function(){
+  var max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("level").style.height = (max ? scrollY / max * 100 : 100) + "%";
+});
+</script>
+</body>
+</html>
